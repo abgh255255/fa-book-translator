@@ -1,0 +1,716 @@
+/*
+  print-pdf.css
+  Publication-Grade RTL Print & PDF Stylesheet for Persian Technical Books
+  Layered on top of custom-rtl.css for Pandoc HTML5 -> Chromium PDF export.
+*/
+
+:root {
+    --ink-primary: #1f2937;
+    --ink-heading: #0f172a;
+    --ink-subheading: #1e293b;
+    --ink-muted: #64748b;
+    --accent: #2563eb;
+    --accent-soft: #3b82f6;
+    --surface-subtle: #f8fafc;
+    --surface-tinted: #f0f7ff;
+    --surface-header: #f1f5f9;
+    --border-light: #e2e8f0;
+    --border-table: #cbd5e1;
+}
+
+/* Preserve backgrounds, borders, and syntax highlight tints in PDF */
+html, body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+/* ==========================================================================
+   Paged Media Setup (@page)
+   Dynamic overrides for page size, margins, running headers, and per-chapter
+   named pages are appended at build time by scripts/build_pdf.py.
+   ========================================================================== */
+
+@page {
+    size: A4;
+    margin: 23mm 20mm 22mm 20mm;
+
+    @top-right {
+        content: "";
+        font-family: 'Vazirmatn', sans-serif;
+        font-size: 8.5pt;
+        font-weight: 500;
+        color: #64748b;
+        vertical-align: bottom;
+        padding-bottom: 4pt;
+        margin-bottom: 6pt;
+        border-bottom: 0.5pt solid #e2e8f0;
+    }
+
+    @top-left {
+        content: "";
+        font-family: 'Vazirmatn', sans-serif;
+        font-size: 8.5pt;
+        font-weight: 400;
+        color: #64748b;
+        vertical-align: bottom;
+        padding-bottom: 4pt;
+        margin-bottom: 6pt;
+        border-bottom: 0.5pt solid #e2e8f0;
+    }
+
+    @bottom-center {
+        content: counter(page, persian);
+        font-family: 'Vazirmatn', sans-serif;
+        font-size: 9pt;
+        font-weight: 500;
+        color: #475569;
+        vertical-align: top;
+        padding-top: 5pt;
+    }
+}
+
+@page cover {
+    margin: 0;
+    @top-right { content: none; border: none; }
+    @top-left { content: none; border: none; }
+    @bottom-center { content: none; }
+}
+
+@page titlepage {
+    margin: 24mm 22mm;
+    @top-right { content: none; border: none; }
+    @top-left { content: none; border: none; }
+    @bottom-center { content: none; }
+}
+
+@page toc {
+    @top-left {
+        content: "فهرست مطالب";
+        font-family: 'Vazirmatn', sans-serif;
+        font-size: 8.5pt;
+        font-weight: 500;
+        color: #64748b;
+        vertical-align: bottom;
+        padding-bottom: 4pt;
+        margin-bottom: 6pt;
+        border-bottom: 0.5pt solid #e2e8f0;
+    }
+}
+
+@page footnotes {
+    @top-left {
+        content: "پانویس‌ها";
+        font-family: 'Vazirmatn', sans-serif;
+        font-size: 8.5pt;
+        font-weight: 500;
+        color: #64748b;
+        vertical-align: bottom;
+        padding-bottom: 4pt;
+        margin-bottom: 6pt;
+        border-bottom: 0.5pt solid #e2e8f0;
+    }
+}
+
+/* ==========================================================================
+   Base Print Typography
+   ========================================================================== */
+
+html {
+    direction: rtl;
+    font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.85;
+    color: var(--ink-primary);
+    background-color: #ffffff;
+}
+
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100%;
+    color: var(--ink-primary);
+    background-color: #ffffff;
+    text-align: justify;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+/* Hide Pandoc's default HTML title header when custom Persian title page is active */
+header#title-block-header {
+    display: none;
+}
+
+/* ==========================================================================
+   Cover Page & Persian Title / Colophon Page
+   ========================================================================== */
+
+section.pdf-cover-page {
+    page: cover;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    overflow: hidden;
+    break-after: page;
+}
+
+section.pdf-cover-page img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
+    display: block;
+}
+
+section.pdf-cover-page.cover-fit-cover img {
+    object-fit: cover;
+}
+
+section.pdf-title-page {
+    page: titlepage;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding: 16mm 4mm 4mm 4mm;
+    box-sizing: border-box;
+    break-inside: avoid;
+    break-after: page;
+}
+
+.pdf-title-top {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.pdf-title-top-rule {
+    width: 48mm;
+    height: 2.5pt;
+    background-color: var(--accent-soft);
+    margin: 0 auto 12mm auto;
+    border-radius: 2pt;
+}
+
+.pdf-title-main {
+    font-size: 22pt;
+    font-weight: 700;
+    color: var(--ink-heading);
+    line-height: 1.45;
+    margin: 0 0 4.5mm 0;
+    border: none;
+    padding: 0;
+    text-align: center;
+}
+
+.pdf-title-subtitle {
+    font-size: 12.5pt;
+    font-weight: 500;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0 0 8mm 0;
+    text-align: center;
+}
+
+.pdf-title-divider {
+    width: 24mm;
+    height: 1pt;
+    background-color: var(--border-table);
+    margin: 5mm auto 8mm auto;
+}
+
+.pdf-title-credits {
+    margin: 0 auto 8mm auto;
+    text-align: center;
+    font-size: 11pt;
+    line-height: 2.0;
+    color: var(--ink-subheading);
+}
+
+.pdf-title-credits .credit-label {
+    color: var(--ink-muted);
+    font-weight: 400;
+    margin-left: 4pt;
+}
+
+.pdf-title-credits .credit-value {
+    color: var(--ink-heading);
+    font-weight: 600;
+}
+
+.pdf-title-description {
+    max-width: 132mm;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8mm auto 0 auto;
+    padding: 4.5mm 6.5mm;
+    background-color: var(--surface-subtle);
+    border: 0.75pt solid var(--border-light);
+    border-right: 3pt solid var(--accent-soft);
+    border-radius: 4pt;
+    font-size: 9.6pt;
+    line-height: 1.8;
+    color: #334155;
+    text-align: justify;
+}
+
+.pdf-title-colophon {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 22mm;
+    padding-top: 5mm;
+    border-top: 0.75pt solid var(--border-light);
+    font-size: 9pt;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    text-align: center;
+}
+
+.pdf-title-colophon p {
+    margin: 1.5pt 0;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Table of Contents (RTL with Dotted Leaders & Exact Persian Page Numbers)
+   ========================================================================== */
+
+nav#TOC {
+    page: toc;
+    break-after: page;
+    margin: 0;
+    padding: 0;
+}
+
+nav#TOC > h2.toc-title {
+    font-size: 16pt;
+    font-weight: 700;
+    color: var(--ink-heading);
+    text-align: right;
+    margin: 0 0 7mm 0;
+    padding-bottom: 3.5mm;
+    border-bottom: 1.5pt solid var(--accent-soft);
+    break-after: avoid;
+}
+
+nav#TOC ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav#TOC > ul > li {
+    margin-top: 2.5mm;
+    margin-bottom: 1.5mm;
+}
+
+nav#TOC ul ul {
+    padding-right: 1.4em;
+    margin-top: 1mm;
+}
+
+nav#TOC ul ul ul {
+    padding-right: 1.4em;
+}
+
+nav#TOC li {
+    margin-bottom: 1.2mm;
+    break-inside: avoid;
+}
+
+nav#TOC a {
+    display: flex;
+    align-items: baseline;
+    gap: 5pt;
+    color: var(--ink-primary);
+    text-decoration: none;
+    border-bottom: none;
+    line-height: 1.6;
+}
+
+nav#TOC > ul > li > a {
+    font-weight: 700;
+    font-size: 10.5pt;
+    color: var(--ink-heading);
+}
+
+nav#TOC > ul > li > ul > li > a {
+    font-weight: 400;
+    font-size: 9.8pt;
+    color: #334155;
+}
+
+nav#TOC > ul > li > ul > li > ul > li > a {
+    font-weight: 400;
+    font-size: 9.2pt;
+    color: #475569;
+}
+
+nav#TOC .toc-text {
+    flex: 0 1 auto;
+    text-align: right;
+}
+
+nav#TOC .toc-leader {
+    flex: 1 1 12pt;
+    border-bottom: 0.75pt dotted #cbd5e1;
+    min-width: 10pt;
+    transform: translateY(-2.5pt);
+}
+
+nav#TOC .toc-page {
+    flex: 0 0 auto;
+    min-width: 22pt;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: #475569;
+}
+
+/* ==========================================================================
+   Headings & Chapter Pagination
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    text-align: right;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+h1 {
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--ink-heading);
+    margin-top: 2mm;
+    margin-bottom: 6mm;
+    padding-bottom: 3.5mm;
+    border-bottom: 1.5pt solid var(--border-light);
+    line-height: 1.45;
+}
+
+h2 {
+    font-size: 13.5pt;
+    font-weight: 700;
+    color: var(--ink-subheading);
+    margin-top: 7mm;
+    margin-bottom: 3mm;
+    line-height: 1.45;
+}
+
+h3 {
+    font-size: 11.5pt;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 5.5mm;
+    margin-bottom: 2.5mm;
+    line-height: 1.45;
+}
+
+h4, h5, h6 {
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 4.5mm;
+    margin-bottom: 2mm;
+}
+
+/* ==========================================================================
+   Paragraphs, Lists, Links & BiDi Isolation
+   ========================================================================== */
+
+p {
+    margin-top: 0;
+    margin-bottom: 3.2mm;
+    text-align: justify;
+    orphans: 3;
+    widows: 3;
+}
+
+a {
+    color: #1d4ed8;
+    text-decoration: none;
+    border-bottom: none;
+}
+
+ul, ol {
+    margin: 2.5mm 0 3.5mm 0;
+    padding-right: 1.6em;
+    padding-left: 0;
+}
+
+li {
+    margin-bottom: 1.5mm;
+    orphans: 2;
+    widows: 2;
+}
+
+bdi, .bdi, .ltr-inline {
+    unicode-bidi: isolate;
+}
+
+h1 bdi.ltr-inline.nowrap,
+h2 bdi.ltr-inline.nowrap,
+h3 bdi.ltr-inline.nowrap,
+bdi.ltr-inline.nowrap-short {
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Code Blocks & Inline Code (Strict LTR, Wrap-Safe, Print-Friendly)
+   ========================================================================== */
+
+div.sourceCode {
+    direction: ltr !important;
+    text-align: left !important;
+    margin: 4mm 0;
+    overflow: visible;
+}
+
+pre {
+    direction: ltr !important;
+    text-align: left !important;
+    font-family: 'DejaVuSansMono', 'DejaVu Sans Mono', 'Fira Code', monospace;
+    font-size: 8.6pt;
+    line-height: 1.55;
+    background-color: var(--surface-subtle);
+    border: 0.75pt solid var(--border-light);
+    border-left: 3.5pt solid var(--accent-soft);
+    border-right: 0.75pt solid var(--border-light);
+    border-radius: 4pt;
+    padding: 3.5mm 4.5mm;
+    margin: 4mm 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-x: visible;
+}
+
+div.sourceCode pre {
+    margin: 0;
+}
+
+pre.keep-together,
+div.sourceCode.keep-together {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+code {
+    font-family: 'DejaVuSansMono', 'DejaVu Sans Mono', 'Fira Code', monospace;
+    font-size: 0.88em;
+}
+
+p code, li code, td code, th code, blockquote code, figcaption code {
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+    display: inline;
+    background-color: var(--surface-header);
+    color: var(--ink-heading);
+    padding: 0.8pt 3.5pt;
+    margin: 0 1pt;
+    border-radius: 2.5pt;
+    border: 0.5pt solid var(--border-light);
+    font-size: 0.85em;
+    overflow-wrap: break-word;
+}
+
+/* Subtle print-safe syntax highlighting overrides for Pandoc skylighting */
+code span.kw { color: #1d4ed8; font-weight: 600; }
+code span.cf { color: #7c3aed; font-weight: 600; }
+code span.dt { color: #0f766e; }
+code span.dv, code span.bn, code span.fl { color: #b45309; }
+code span.st, code span.ch, code span.ss { color: #15803d; }
+code span.co { color: #64748b; font-style: italic; }
+code span.fu { color: #0369a1; }
+code span.op { color: #475569; }
+code span.im { color: #1d4ed8; font-weight: 600; }
+
+/* ==========================================================================
+   MathML Typography (Vector Crispness in Chromium)
+   ========================================================================== */
+
+math {
+    font-family: 'DejaVu Math TeX Gyre', 'Noto Sans Math', 'Latin Modern Math', math;
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+}
+
+.math.display,
+math[display="block"] {
+    direction: ltr !important;
+    text-align: center;
+    margin: 4mm auto;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    font-size: 1.05em;
+}
+
+span.math.inline {
+    direction: ltr !important;
+    display: inline;
+    unicode-bidi: isolate !important;
+    padding: 0 1.5pt;
+}
+
+/* ==========================================================================
+   Blockquotes & Callouts
+   ========================================================================== */
+
+blockquote {
+    border-right: 3.5pt solid var(--accent-soft);
+    background-color: var(--surface-tinted);
+    margin: 4.5mm 0;
+    padding: 3.5mm 5mm;
+    border-radius: 4pt 0 0 4pt;
+    font-style: normal;
+    color: #1e3a8a;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Tables (Including Multi-Page Bilingual Glossaries)
+   ========================================================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4.5mm 0;
+    font-size: 9.2pt;
+    line-height: 1.65;
+    table-layout: auto;
+}
+
+thead {
+    display: table-header-group;
+}
+
+tfoot {
+    display: table-footer-group;
+}
+
+tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+th, td {
+    border: 0.6pt solid var(--border-table);
+    padding: 2.2mm 3mm;
+    text-align: right;
+    vertical-align: top;
+    overflow-wrap: break-word;
+}
+
+th {
+    background-color: var(--surface-header);
+    font-weight: 700;
+    color: var(--ink-heading);
+}
+
+tr:nth-child(even) td {
+    background-color: var(--surface-subtle);
+}
+
+/* ==========================================================================
+   Figures & Vector / Raster Diagrams
+   ========================================================================== */
+
+figure {
+    text-align: center;
+    margin: 5.5mm 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+figure img, p img {
+    max-width: 100%;
+    max-height: 185mm;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4pt;
+    box-shadow: none;
+    border: 0.5pt solid var(--border-light);
+}
+
+figcaption {
+    font-size: 9pt;
+    color: #475569;
+    margin-top: 2.5mm;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Horizontal Rules & Footnotes
+   ========================================================================== */
+
+hr {
+    border: none;
+    border-top: 0.75pt solid var(--border-light);
+    margin: 6mm 0;
+}
+
+section.footnotes {
+    page: footnotes;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    font-size: 9.2pt;
+    line-height: 1.75;
+    color: #334155;
+}
+
+section.footnotes > h2.footnotes-title {
+    font-size: 16pt;
+    font-weight: 700;
+    color: var(--ink-heading);
+    text-align: right;
+    margin: 2mm 0 6mm 0;
+    padding-bottom: 3.5mm;
+    border-bottom: 1.5pt solid var(--border-light);
+}
+
+section.footnotes hr {
+    display: none;
+}
+
+section.footnotes ol {
+    list-style-type: persian;
+    padding-right: 1.6em;
+}
+
+section.footnotes a.footnote-back {
+    display: none;
+}
+
+a.footnote-ref {
+    font-size: 0.78em;
+    vertical-align: super;
+    line-height: 0;
+    padding: 0 1.5pt;
+    color: var(--accent);
+}
+
+/* Hidden Pass-1 bookmark probe container (removed before Pass 2) */
+.pdf-bookmark-probes {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    position: absolute;
+}

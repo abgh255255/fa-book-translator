@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Persian book translation input (v4)",
+  "type": "object",
+  "required": [
+    "book_title",
+    "chapters"
+  ],
+  "properties": {
+    "book_title": {
+      "type": "string"
+    },
+    "book_subtitle": {
+      "type": "string"
+    },
+    "author_line": {
+      "type": "string"
+    },
+    "translator_line": {
+      "type": "string"
+    },
+    "publisher_line": {
+      "type": "string"
+    },
+    "edition_line": {
+      "type": "string"
+    },
+    "domain_profile": {
+      "enum": [
+        "general",
+        "academic",
+        "ai",
+        "biomedical"
+      ],
+      "default": "general"
+    },
+    "font_name": {
+      "type": "string",
+      "default": "Vazirmatn"
+    },
+    "page_size": {
+      "enum": [
+        "raqei",
+        "roghi",
+        "vaziri",
+        "a5",
+        "b5",
+        "a4",
+        "6x9",
+        "letter"
+      ],
+      "default": "raqei"
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "blocks"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "source_pages": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "heading2",
+                    "heading3",
+                    "paragraph",
+                    "quote",
+                    "bullet",
+                    "number",
+                    "caption",
+                    "table_note",
+                    "box_lead",
+                    "box_text",
+                    "code",
+                    "math",
+                    "table",
+                    "image",
+                    "figure",
+                    "page_break"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "language": {
+                  "type": "string",
+                  "description": "Optional code block language (e.g., python, bash) when type == 'code'."
+                },
+                "source_text": {
+                  "type": "string",
+                  "description": "Optional aligned English source text for length-ratio and fidelity QA."
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "path": {
+                  "type": "string"
+                },
+                "width_cm": {
+                  "type": "number"
+                },
+                "caption": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "alt_text": {
+                  "type": "string"
+                },
+                "source_path": {
+                  "type": "string"
+                },
+                "source_page": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "columns": {
+                  "type": "integer"
+                },
+                "header_rows": {
+                  "type": "integer",
+                  "default": 1
+                },
+                "rtl": {
+                  "type": "boolean",
+                  "default": true
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "table"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "rows"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "image",
+                          "figure"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "path"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "footnotes": {
+      "type": "array",
+      "description": "One record per first occurrence in the entire book. Each anchor must be unique and occur exactly once in translated text.",
+      "items": {
+        "type": "object",
+        "required": [
+          "anchor",
+          "note"
+        ],
+        "properties": {
+          "anchor": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "term",
+              "person",
+              "other"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

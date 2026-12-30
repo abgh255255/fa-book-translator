@@ -1,0 +1,246 @@
+/*
+  custom-rtl.css
+  Professional RTL & BiDi Stylesheet for Persian EPUB3
+  Typography based on Vazirmatn & DejaVu Sans Mono
+*/
+
+@namespace epub "http://www.idpf.org/2007/ops";
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/Vazirmatn-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/Vazirmatn-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/Vazirmatn-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/Vazirmatn-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DejaVuSansMono';
+    src: url('../fonts/DejaVuSansMono.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Base Document */
+html {
+    direction: rtl;
+    text-align: justify;
+    font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.85;
+    font-size: 1.02em;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 1.2em 1.5em;
+    padding: 0;
+    color: #1f2937;
+    background-color: #ffffff;
+    word-wrap: break-word;
+}
+
+/* Headings */
+h1 {
+    font-size: 1.75em;
+    font-weight: bold;
+    color: #0f172a;
+    margin-top: 1.8em;
+    margin-bottom: 0.9em;
+    padding-bottom: 0.4em;
+    border-bottom: 2px solid #e2e8f0;
+    line-height: 1.4;
+}
+
+h2 {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #1e293b;
+    margin-top: 1.6em;
+    margin-bottom: 0.7em;
+    line-height: 1.4;
+}
+
+h3 {
+    font-size: 1.18em;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 1.4em;
+    margin-bottom: 0.6em;
+    line-height: 1.4;
+}
+
+h4, h5, h6 {
+    font-size: 1.05em;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 1.2em;
+    margin-bottom: 0.5em;
+}
+
+p {
+    margin-top: 0.6em;
+    margin-bottom: 0.8em;
+    text-align: justify;
+}
+
+/* Links */
+a {
+    color: #2563eb;
+    text-decoration: none;
+    border-bottom: 1px dotted #93c5fd;
+}
+
+a:hover {
+    color: #1d4ed8;
+    border-bottom: 1px solid #2563eb;
+}
+
+/* Code Blocks & Inline Code: Strict LTR */
+pre {
+    direction: ltr !important;
+    text-align: left !important;
+    font-family: 'DejaVuSansMono', 'Courier New', monospace;
+    font-size: 0.88em;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-right: 4px solid #3b82f6;
+    border-radius: 6px;
+    padding: 0.9em 1.1em;
+    margin: 1.2em 0;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.55;
+}
+
+code {
+    font-family: 'DejaVuSansMono', 'Courier New', monospace;
+    font-size: 0.88em;
+}
+
+p code, li code, td code {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    padding: 0.15em 0.4em;
+    margin: 0 0.2em;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.86em;
+    vertical-align: baseline;
+}
+
+/* Math Containers: Isolated LTR */
+.math, math, .display-math {
+    direction: ltr !important;
+    text-align: center;
+    unicode-bidi: isolate;
+    margin: 0.8em 0;
+}
+
+span.math.inline {
+    direction: ltr !important;
+    display: inline-block;
+    unicode-bidi: isolate;
+    padding: 0 0.25em;
+}
+
+/* Blockquotes & Callouts */
+blockquote {
+    border-right: 4px solid #3b82f6;
+    background-color: #f0f7ff;
+    margin: 1.4em 0;
+    padding: 0.8em 1.2em;
+    border-radius: 0 6px 6px 0;
+    font-style: normal;
+    color: #1e3a8a;
+}
+
+/* Lists */
+ul, ol {
+    margin: 0.8em 0;
+    padding-right: 1.8em;
+    padding-left: 0;
+}
+
+li {
+    margin-bottom: 0.4em;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4em 0;
+    font-size: 0.92em;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 0.6em 0.9em;
+    text-align: right;
+}
+
+th {
+    background-color: #f1f5f9;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+tr:nth-child(even) td {
+    background-color: #f8fafc;
+}
+
+/* Figures & Images */
+figure {
+    text-align: center;
+    margin: 1.8em 0;
+}
+
+figure img, p img {
+    max-width: 98%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+figcaption {
+    font-size: 0.88em;
+    color: #475569;
+    margin-top: 0.6em;
+    font-weight: 500;
+}
+
+/* Horizontal Rule */
+hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 2em 0;
+}
+
+/* Directional Isolate */
+bdi, .bdi {
+    unicode-bidi: isolate;
+    direction: ltr;
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chapter Source Blocks Schema",
+  "description": "Standardized intermediate schema for per-chapter extraction before Persian translation (keeps parallel passes and subagents 100% consistent).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["k", "page", "t"],
+    "additionalProperties": true,
+    "properties": {
+      "k": {
+        "type": "string",
+        "enum": ["body", "bullet", "h2", "h3", "pull", "box_lead", "box_text", "table", "figure"],
+        "description": "Block element kind in reading order."
+      },
+      "page": {
+        "oneOf": [
+          {"type": "integer", "minimum": 1},
+          {"type": "string", "pattern": "^[0-9]+(-[0-9]+)?$"}
+        ],
+        "description": "Printed book page number (or span such as '47-48' for cross-page merged paragraphs). Do not mix PDF page indices here."
+      },
+      "pdf_page": {
+        "oneOf": [
+          {"type": "integer", "minimum": 1},
+          {"type": "string"}
+        ],
+        "description": "Optional PDF page index corresponding to printed page."
+      },
+      "t": {
+        "type": "string",
+        "description": "Cleaned verbatim English source text (soft hyphens removed, cross-page paragraphs merged, no footnote markers or running headers/footers)."
+      },
+      "table_ref": {
+        "type": "string",
+        "description": "Optional path to structured table JSON when k == 'table'."
+      },
+      "figure_ref": {
+        "type": "string",
+        "description": "Optional path to vector SVG/PNG figure assets when k == 'figure'."
+      }
+    }
+  }
+}

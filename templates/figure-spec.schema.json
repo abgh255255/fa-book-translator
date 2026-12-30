@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Translated educational diagram specification",
+  "type": "object",
+  "required": ["title", "width", "height", "nodes", "edges"],
+  "properties": {
+    "title": {"type": "string"},
+    "width": {"type": "integer", "minimum": 200, "maximum": 4000},
+    "height": {"type": "integer", "minimum": 150, "maximum": 4000},
+    "direction": {"enum": ["ltr", "rtl"], "default": "rtl"},
+    "nodes": {"type": "array", "items": {"type": "object", "required": ["id", "label", "x", "y"], "properties": {"id":{"type":"string"},"label":{"type":"string"},"x":{"type":"number"},"y":{"type":"number"},"width":{"type":"number","default":180},"height":{"type":"number","default":72},"shape":{"enum":["rect","round","ellipse","diamond"],"default":"round"},"fill":{"type":"string","default":"#F4F7FA"},"stroke":{"type":"string","default":"#29465B"}}}},
+    "edges": {"type":"array", "items": {"type":"object", "required":["from","to"], "properties":{"from":{"type":"string"},"to":{"type":"string"},"label":{"type":"string"},"style":{"enum":["solid","dashed"],"default":"solid"}}}},
+    "notes": {"type":"array", "items":{"type":"string"}},
+    "source_credit": {"type":"string"}
+  }
+}

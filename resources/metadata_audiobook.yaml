@@ -1,0 +1,14 @@
+---
+title: "عنوان کتاب (نسخه کتاب صوتی)"
+creator:
+  - role: author
+    text: "نام نویسنده"
+contributor:
+  - role: narrator
+    text: "نسخه گفتاری ElevenLabs Reader"
+language: "fa"
+direction: "rtl"
+identifier: "urn:uuid:book-audiobook-id-here"
+description: "نسخه بهینه‌سازی‌شده برای تولید و شنیدن کتاب صوتی در نرم‌افزار ElevenLabs Reader با تلفظ روان و پیوسته."
+rights: "تمامی حقوق نسخه فارسی محفوظ است."
+...

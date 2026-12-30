@@ -1,0 +1,15 @@
+---
+title: "عنوان کتاب"
+creator:
+  - role: author
+    text: "نام نویسنده (Author Name)"
+contributor:
+  - role: translator
+    text: "نام مترجم"
+language: "fa"
+direction: "rtl"
+identifier: "urn:uuid:book-id-here"
+publisher: "نام ناشر"
+description: "توضیح کوتاه کتاب"
+rights: "تمامی حقوق نسخه فارسی محفوظ است."
+...
